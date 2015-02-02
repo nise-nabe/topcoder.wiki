@@ -1,5 +1,5 @@
 ```java
-	static class Strings {
+	static class StringUtils {
 		public static char[][] toCharArray(String[] strs) {
 			int n = strs.length;
 			char[][] cs = new char[n][];
