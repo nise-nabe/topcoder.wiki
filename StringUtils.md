@@ -1,4 +1,4 @@
-```
+```java
 	static class Strings {
 		public static char[][] toCharArray(String[] strs) {
 			int n = strs.length;
