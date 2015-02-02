@@ -57,6 +57,8 @@ static class Prime {
 
 ### How To Use
 
+[2. Prime Generator](http://www.spoj.com/problems/PRIME1/)
+
 ```java
 PrimeGen pgen = new PrimeGen(1000000000);
 for(int t=next();t-->0;){
