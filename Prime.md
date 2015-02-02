@@ -60,7 +60,7 @@ static class Prime {
 [2. Prime Generator](http://www.spoj.com/problems/PRIME1/)
 
 ```java
-PrimeGen pgen = new PrimeGen(1000000000);
+Prime pgen = new Prime(1000000000);
 for(int t=next();t-->0;){
     int s=next(),e=next();
     for(s=Math.max(2, s);s<=e;++s){
