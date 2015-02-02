@@ -1,4 +1,4 @@
-```
+```java
 static class Prime {
 	/**
          * 少なくともmまでの数字までが判定可能．
@@ -52,5 +52,20 @@ static class Prime {
 	}
 
 	int[] s;
+}
+```
+
+### How To Use
+
+```java
+PrimeGen pgen = new PrimeGen(1000000000);
+for(int t=next();t-->0;){
+    int s=next(),e=next();
+    for(s=Math.max(2, s);s<=e;++s){
+        if(pgen.isPrime(s)){
+            System.out.println(s);
+        }
+    }
+    System.out.println();
 }
 ```
