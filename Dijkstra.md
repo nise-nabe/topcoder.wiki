@@ -1,4 +1,4 @@
-### DijkstraMatrix
+## DijkstraMatrix
 
 ```java
 static class DijkstraMatrix {
@@ -43,5 +43,27 @@ static class DijkstraMatrix {
 		return c;
 	}
 
+}
+```
+
+### How To Use
+
+[3700. Easy Dijkstra Problem](http://www.spoj.com/problems/EZDIJKST/)
+
+```java
+public static void main(String[] args) throws Exception{
+	for(int t=next();t-->0;){
+		DijkstraMatrix dijkst=new DijkstraMatrix(next());
+		for(int k=next();k-->0;){
+			int i=next();
+			int j=next();
+			int cost=next();
+			dijkst.set(i, j, cost);
+		}
+		int start = next();
+		int end = next();
+		int cost = dijkst.getCost(start, end);
+		System.out.println(cost<1?"NO":cost);
+	}
 }
 ```
