@@ -1,4 +1,4 @@
-```
+```java
 package gcj;
 
 import lombok.Builder;
