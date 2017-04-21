@@ -1,5 +1,7 @@
 ## DijkstraMatrix
 
+優先度付きダイクストラ
+
 ```java
     static class DijkstraMatrix {
         int[][] a;
