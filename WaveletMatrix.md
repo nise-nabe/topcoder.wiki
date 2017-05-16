@@ -64,50 +64,58 @@ public class WaveletTree {
     public static WaveletTreeBuilder builder() {
         return new WaveletTreeBuilder();
     }
+}
+```
 
-    public static class WaveletTreeBuilder {
-        private int max, a[];
+```
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-        public WaveletTreeBuilder max(int max) {
-            this.max = max;
-            return this;
-        }
-        public WaveletTreeBuilder a(int[] a) {
-            this.a = a;
-            return this;
-        }
+public class WaveletTreeBuilder {
+    private int max, a[];
 
-        public WaveletTree build() {
-            WaveletTree wt = new WaveletTree();
-            wt.a = a;
-            // 高さ log2(max) * 数列の長さ
-            int n = 32 - Integer.numberOfLeadingZeros(max);
-            wt.b = new boolean[n][a.length];
+    public WaveletTreeBuilder max(int max) {
+        this.max = max;
+        return this;
+    }
+    public WaveletTreeBuilder a(int[] a) {
+        this.a = a;
+        return this;
+    }
 
-            int[] aa = Arrays.copyOf(a, a.length);
-            for (int i = n; i --> 0;) {
-                List<Integer> zero = new ArrayList<>();
-                List<Integer> one = new ArrayList<>();
-                for (int j = 0; j < aa.length; ++j) {
-                    wt.b[n - i - 1][j] = (aa[j] & 1 << i) >> i == 1;
-                    // 0 の場合は左用、 1 の場合は右用に a [j] の値を振り分ける必要がある
-                    if ((aa[j] & 1 << i) >> i == 0) {
-                        zero.add(aa[j]);
-                    } else {
-                        one.add(aa[j]);
-                    }
-                }
-                List<Integer> list = new ArrayList<>();
-                list.addAll(zero);
-                list.addAll(one);
-                aa = new int[aa.length];
-                for (int k = 0; k < aa.length; ++k) {
-                    aa[k] = list.get(k);
+    public WaveletTree build() {
+        WaveletTree wt = new WaveletTree();
+        wt.a = a;
+        // 高さ log2(max) * 数列の長さ
+        int n = 32 - Integer.numberOfLeadingZeros(max);
+        wt.b = new boolean[n][a.length];
+
+        int[] aa = Arrays.copyOf(a, a.length);
+        for (int i = n; i --> 0;) {
+            List<Integer> zero = new ArrayList<>();
+            List<Integer> one = new ArrayList<>();
+            for (int j = 0; j < aa.length; ++j) {
+                wt.b[n - i - 1][j] = (aa[j] & 1 << i) >> i == 1;
+                // 0 の場合は左用、 1 の場合は右用に a [j] の値を振り分ける必要がある
+                if ((aa[j] & 1 << i) >> i == 0) {
+                    zero.add(aa[j]);
+                } else {
+                    one.add(aa[j]);
                 }
             }
-
-            return wt;
+            List<Integer> list = new ArrayList<>();
+            list.addAll(zero);
+            list.addAll(one);
+            aa = new int[aa.length];
+            for (int k = 0; k < aa.length; ++k) {
+                aa[k] = list.get(k);
+            }
         }
+
+        return wt;
     }
+
 }
+
 ```
