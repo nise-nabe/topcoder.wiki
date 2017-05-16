@@ -119,3 +119,19 @@ public class WaveletTreeBuilder {
 }
 
 ```
+
+### 使い方
+
+```java
+    public static void main(String[] args) {
+        WaveletTree wt = WaveletTree.builder()
+                                    .max(7)
+                                    .a(new int[]{0,7,2,1,4,3,6,7,2,5,0,4,7,2,6,3})
+                                    .build();
+
+        for(int i = 0; i <= 16; ++i) {
+            System.out.println(wt.rank(i, 7));
+        }
+
+    }
+```
