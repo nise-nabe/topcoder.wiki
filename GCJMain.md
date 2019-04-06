@@ -46,11 +46,7 @@ public class Solution {
                 is = new PipedInputStream(pos);
 
                 Executors.newSingleThreadExecutor().execute(() -> {
-                    pw.println("2\n"
-                               + "2\n"
-                               + "SE\n"
-                               + "5\n"
-                               + "EESSSESE");
+                    pw.println("");
                     pw.close();
                 });
             }
