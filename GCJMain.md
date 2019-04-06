@@ -1,69 +1,117 @@
 ```java
-package gcj;
-
-import lombok.Builder;
-import lombok.extern.slf4j.Slf4j;
-
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
+import java.io.PrintWriter;
+import java.math.BigInteger;
 import java.util.Scanner;
 import java.util.concurrent.Executors;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-@Slf4j
-@Builder
-public class GCJMain implements Comparable<GCJMain> {
-    @Override
-    public int compareTo(GCJMain o) {
-        return t - o.t;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("Case #%d: %s", t, output);
-    }
-
+public class Solution {
     public static void main(String[] args) throws IOException {
-        InputStream is = System.in;
-        boolean debug = true; // TODO
-        if (debug) {
-            PipedOutputStream pos = new PipedOutputStream();
-            PrintWriter pw = new PrintWriter(pos);
+        new GCJMain().main(s -> {
+            return "";
+        });
+    }
 
-            is = new PipedInputStream(pos);
-
-            Executors.newSingleThreadExecutor().execute(() -> {
-                pw.println(""); // TODO sample input
-                pw.close();
-            });
-        } else {
-            System.setOut(new PrintStream(new FileOutputStream("output.txt")));
+    public static class GCJMain implements Comparable<GCJMain> {
+        @Override
+        public int compareTo(GCJMain o) {
+            return t - o.t;
         }
 
-        Scanner s = new Scanner(is);
-        IntStream.iterate(1, t -> 1 + t).limit(Integer.valueOf(s.nextLine()))
-                .mapToObj(i -> GCJMain.builder().t(i).s(GCJMain.input(s)).build())
-                .collect(Collectors.toList())
-                .parallelStream().map(GCJMain::run).sorted()
-                .collect(Collectors.toList())
-                .forEach(System.out::println);
-    }
+        @Override
+        public String toString() {
+            return String.format("Case #%d: %s", t, output);
+        }
 
-    private int t;
-    private Scanner s;
-    private String output;
-    public static Scanner input(Scanner s) {
-        return new Scanner(s.nextLine()); // TODO parse input
-    }
+        public void main(Function<Scanner, String> f) throws IOException {
+            main(s -> new Scanner(s.nextLine()), f);
+        }
 
-    private IntStream it(int init) {
-        return IntStream.iterate(init, i -> i + 1);
-    }
+        public void main(
+                Function<Scanner, Scanner> g,
+                Function<Scanner, String> f
+        ) throws IOException {
+            InputStream is = System.in;
+            boolean debug = false;
+            if (debug) {
+                PipedOutputStream pos = new PipedOutputStream();
+                PrintWriter pw = new PrintWriter(pos);
 
-    public GCJMain run() {
-        // TODO main logic
-        return this;
+                is = new PipedInputStream(pos);
+
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    pw.println("2\n"
+                               + "2\n"
+                               + "SE\n"
+                               + "5\n"
+                               + "EESSSESE");
+                    pw.close();
+                });
+            }
+
+            Scanner s = new Scanner(is);
+            IntStream.iterate(1, t -> 1 + t).limit(Integer.valueOf(s.nextLine()))
+                     .mapToObj(i -> builder().t(i).s(s).f(f).g(g).build())
+                     .collect(Collectors.toList())
+                     .parallelStream().map(GCJMain::run).sorted()
+                     .collect(Collectors.toList())
+                     .forEach(System.out::println);
+        }
+
+        private static class GCJMainBuilder {
+            GCJMain main = new GCJMain();
+
+            public GCJMainBuilder t(int t) {
+                main.t = t;
+                return this;
+            }
+
+            public GCJMainBuilder s(Scanner s) {
+                main.s = main.g.apply(s);
+                return this;
+            }
+
+            public GCJMainBuilder f(Function<Scanner, String> f) {
+                main.f = f;
+                return this;
+            }
+
+            public GCJMainBuilder g(Function<Scanner, Scanner> g) {
+                main.g = g;
+                return this;
+            }
+
+            public GCJMain build() {
+                return main;
+            }
+        }
+
+        public static GCJMainBuilder builder() {
+            return new GCJMainBuilder();
+        }
+
+        private int t;
+        private Scanner s;
+        private String output;
+        private Function<Scanner, String> f;
+        private Function<Scanner, Scanner> g;
+
+        private IntStream it(int init) {
+            return IntStream.iterate(init, i -> i + 1);
+        }
+
+
+        public GCJMain run() {
+            output = f.apply(s);
+            return this;
+        }
     }
 }
-```
+
 ```
